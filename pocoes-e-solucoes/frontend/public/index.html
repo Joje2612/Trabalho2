@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poções e Soluções – Beco da Última Saída</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Tokens ── */
+    :root {
+      --ink:      #1a1208;
+      --parchment:#f5eed8;
+      --deep:     #0d0b06;
+      --shadow:   #251c0e;
+      --amber:    #c8841a;
+      --amber-dim:#8a5a10;
+      --muted:    #6b5a3e;
+      --divider:  #3a2e1a;
+      --card-bg:  #1e1608;
+      --card-border: #3d3018;
+      --text-light:#e8dcc4;
+      --text-dim: #a0926e;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--deep);
+      color: var(--text-light);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.1rem;
+      line-height: 1.7;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(13,11,6,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--divider);
+      padding: 0.9rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-brand {
+      font-family: 'IM Fell English', serif;
+      font-size: 1.3rem;
+      color: var(--amber);
+      letter-spacing: 0.04em;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--amber); }
+
+    .nav-admin {
+      display: inline-block;
+      padding: 0.35rem 1rem;
+      border: 1px solid var(--divider);
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .nav-admin:hover { border-color: var(--amber-dim); color: var(--amber); }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 2rem;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 110%, rgba(200,132,26,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse at 20% 20%, rgba(200,132,26,0.06) 0%, transparent 50%),
+        var(--deep);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 1px 1px, rgba(200,132,26,0.12) 1px, transparent 0);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+
+    .hero-sigil {
+      font-size: 3.5rem;
+      line-height: 1;
+      margin-bottom: 1.5rem;
+      filter: drop-shadow(0 0 20px rgba(200,132,26,0.5));
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-10px); }
+    }
+
+    .hero h1 {
+      font-family: 'IM Fell English', serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 400;
+      color: var(--parchment);
+      line-height: 1.1;
+      letter-spacing: 0.02em;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--amber);
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      color: var(--text-dim);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+
+    .hero-desc {
+      max-width: 560px;
+      color: var(--text-light);
+      font-size: 1.15rem;
+      font-style: italic;
+      margin-bottom: 2.5rem;
+      opacity: 0.85;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 0.85rem 2.4rem;
+      background: transparent;
+      color: var(--amber);
+      border: 1px solid var(--amber);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.25s, color 0.25s;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--amber);
+      color: var(--deep);
+    }
+
+    /* ── Sections shared ── */
+    section { padding: 5rem 2rem; }
+
+    .section-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-family: 'IM Fell English', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 400;
+      color: var(--parchment);
+      margin-bottom: 1.5rem;
+    }
+
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: var(--amber);
+      margin: 1.5rem 0;
+      opacity: 0.5;
+    }
+
+    /* ── About ── */
+    #sobre {
+      background: var(--shadow);
+      border-top: 1px solid var(--divider);
+      border-bottom: 1px solid var(--divider);
+    }
+
+    #sobre p {
+      color: var(--text-light);
+      max-width: 680px;
+      font-size: 1.15rem;
+    }
+
+    /* ── History ── */
+    #historia {
+      background: var(--deep);
+    }
+
+    .history-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .history-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      overflow: hidden;
+    }
+
+    .history-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      filter: sepia(0.4) brightness(0.75);
+      display: block;
+    }
+
+    .history-card-body {
+      padding: 1.2rem;
+    }
+
+    .history-card-year {
+      font-family: 'IM Fell English', serif;
+      font-size: 1.4rem;
+      color: var(--amber);
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .history-card-body p {
+      font-size: 0.98rem;
+      color: var(--text-dim);
+      font-style: italic;
+    }
+
+    /* ── Products ── */
+    #produtos {
+      background: var(--shadow);
+      border-top: 1px solid var(--divider);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.8rem;
+      margin-top: 2.5rem;
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .product-card:hover {
+      border-color: var(--amber-dim);
+      transform: translateY(-3px);
+    }
+
+    .product-img-wrapper {
+      width: 100%;
+      height: 240px;
+      background: #12100a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .product-img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .product-img-placeholder {
+      width: 100%;
+      height: 240px;
+      background: var(--divider);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: var(--muted);
+    }
+
+    .product-body {
+      padding: 1.4rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-name {
+      font-family: 'IM Fell English', serif;
+      font-size: 1.35rem;
+      color: var(--parchment);
+      margin-bottom: 0.5rem;
+      line-height: 1.2;
+    }
+
+    .product-desc {
+      font-size: 0.97rem;
+      color: var(--text-dim);
+      font-style: italic;
+      flex: 1;
+      margin-bottom: 1rem;
+    }
+
+    .product-price {
+      font-size: 1.3rem;
+      color: var(--amber);
+      font-family: 'IM Fell English', serif;
+      margin-bottom: 1rem;
+    }
+
+    .btn-comprar {
+      width: 100%;
+      padding: 0.7rem;
+      background: transparent;
+      color: var(--amber);
+      border: 1px solid var(--amber);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn-comprar:hover {
+      background: var(--amber);
+      color: var(--deep);
+    }
+
+    /* Loading / empty states */
+    .loading-msg, .error-msg {
+      grid-column: 1/-1;
+      text-align: center;
+      padding: 3rem 0;
+      color: var(--text-dim);
+      font-style: italic;
+      font-size: 1.1rem;
+    }
+
+    .error-msg { color: #c8501a; }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--ink);
+      border-top: 1px solid var(--divider);
+      padding: 3.5rem 2rem 2rem;
+    }
+
+    .footer-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .footer-col h3 {
+      font-family: 'IM Fell English', serif;
+      color: var(--amber);
+      font-size: 1.2rem;
+      font-weight: 400;
+      margin-bottom: 1rem;
+    }
+
+    .footer-col p, .footer-col address {
+      color: var(--text-dim);
+      font-size: 0.95rem;
+      font-style: normal;
+      line-height: 1.8;
+    }
+
+    .footer-bottom {
+      max-width: 900px;
+      margin: 2.5rem auto 0;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--divider);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+    }
+
+    /* ── Login Modal ── */
+    #login-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #login-modal {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      padding: 2.5rem 2.2rem 2rem;
+      width: 100%;
+      max-width: 380px;
+      position: relative;
+      text-align: center;
+    }
+
+    #login-close {
+      position: absolute;
+      top: 0.8rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      color: var(--text-dim);
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    #login-close:hover { color: var(--parchment); }
+
+    .login-sigil { font-size: 2.2rem; margin-bottom: 0.8rem; }
+
+    .login-title {
+      font-family: 'IM Fell English', serif;
+      font-size: 1.6rem;
+      color: var(--parchment);
+      font-weight: 400;
+      margin-bottom: 0.3rem;
+    }
+
+    .login-sub {
+      font-size: 0.88rem;
+      color: var(--text-dim);
+      font-style: italic;
+      margin-bottom: 1.6rem;
+    }
+
+    .login-field {
+      text-align: left;
+      margin-bottom: 1rem;
+    }
+
+    .login-field label {
+      display: block;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 0.4rem;
+    }
+
+    .login-field input {
+      width: 100%;
+      padding: 0.65rem 0.9rem;
+      background: var(--shadow);
+      border: 1px solid var(--divider);
+      color: var(--text-light);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .login-field input:focus { border-color: var(--amber-dim); }
+
+    #login-erro {
+      color: #e07060;
+      font-size: 0.9rem;
+      margin-bottom: 0.8rem;
+      font-style: italic;
+    }
+
+    .login-btn {
+      width: 100%;
+      margin-top: 0.5rem;
+      padding: 0.75rem;
+      background: transparent;
+      color: var(--amber);
+      border: 1px solid var(--amber);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .login-btn:hover { background: var(--amber); color: var(--deep); }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .hero h1 { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <a class="nav-brand" href="#">⚗ Poções &amp; Soluções</a>
+    <ul class="nav-links">
+      <li><a href="#sobre">A Loja</a></li>
+      <li><a href="#historia">História</a></li>
+      <li><a href="#produtos">Produtos</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <a class="nav-admin" href="#" onclick="abrirLogin(event)">🔑 Login</a>
+  </nav>
+
+  <!-- Modal de Login -->
+  <div id="login-overlay" style="display:none">
+    <div id="login-modal">
+      <button id="login-close" onclick="fecharLogin()">✕</button>
+      <div class="login-sigil">🔐</div>
+      <h2 class="login-title">Área Restrita</h2>
+      <p class="login-sub">Acesso exclusivo para administradores</p>
+      <div class="login-field">
+        <label for="login-user">Usuário</label>
+        <input type="text" id="login-user" placeholder="admin" autocomplete="username" />
+      </div>
+      <div class="login-field">
+        <label for="login-pass">Senha</label>
+        <input type="password" id="login-pass" placeholder="••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')entrar()" />
+      </div>
+      <p id="login-erro" style="display:none">⚠ Usuário ou senha incorretos.</p>
+      <button class="login-btn" onclick="entrar()">Entrar</button>
+    </div>
+  </div>
+  <section class="hero" id="inicio">
+    <div class="hero-sigil">⚗</div>
+    <p class="hero-subtitle">Beco da Última Saída · Est. 1867</p>
+    <h1><em>Poções</em> &amp; Soluções</h1>
+    <p class="hero-desc">
+      Remédios, elixires e mistérios destilados com arte e tradição desde o reinado de
+      Dom Pedro II. Para cada mal há uma poção. Para cada desejo, uma solução.
+    </p>
+    <a class="btn-primary" href="#produtos">Ver Catálogo</a>
+  </section>
+
+  <!-- Sobre -->
+  <section id="sobre">
+    <div class="section-inner">
+      <p class="section-label">Sobre a Loja</p>
+      <h2 class="section-title">Um legado de magia e confiança</h2>
+      <div class="divider"></div>
+      <p>
+        Fundada em 1867 por Annabelle Merigold, a <strong>Poções &amp; Soluções</strong>
+        é a mais antiga e respeitada botica mágica do Beco da Última Saída. Nossos
+        produtos são preparados com ingredientes raros coletados nas quatro estações,
+        sob fases lunares específicas e ao som de canções ancestrais.
+      </p>
+      <br />
+      <p>
+        Cada poção é testada pessoalmente pela senhora Merigold antes de chegar às
+        suas mãos — com exceção da Poção da Beleza Eterna, cujos testes continuam
+        em andamento. Atendemos bruxos, aprendizes, mortais curiosos e entidades
+        diversas sem discriminação de espécie.
+      </p>
+    </div>
+  </section>
+
+  <!-- História -->
+  <section id="historia">
+    <div class="section-inner">
+      <p class="section-label">Nossa História</p>
+      <h2 class="section-title">Mais de 150 anos destilando excelência</h2>
+      <div class="divider"></div>
+
+      <div class="history-grid">
+        <div class="history-card">
+          <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=600&q=80" alt="Farmácia antiga, século XIX" />
+          <div class="history-card-body">
+            <span class="history-card-year">1867</span>
+            <p>Annabelle Merigold abre a primeira loja com apenas três poções e um caldeirão herdado de sua avó.</p>
+          </div>
+        </div>
+        <div class="history-card">
+          <img src="https://i.pinimg.com/originals/80/e0/06/80e0069e35a904ef8018b4fef1d20e1a.jpg" alt="Celeiro subterrâneo de pedra, 1920" />
+          <div class="history-card-body">
+            <span class="history-card-year">1920</span>
+            <p>A loja expande para o andar subterrâneo, inaugurando o famoso Celeiro dos Ingredientes Proibidos.</p>
+          </div>
+        </div>
+        <div class="history-card">
+          <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=600&q=80" alt="Laboratório de poções moderno" />
+          <div class="history-card-body">
+            <span class="history-card-year">2024</span>
+            <p>Após a pandemia, a loja lança sua loja virtual para atender clientes de todo o reino com entregas por coruja.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Produtos -->
+  <section id="produtos">
+    <div class="section-inner">
+      <p class="section-label">Catálogo</p>
+      <h2 class="section-title">Poções disponíveis</h2>
+      <div class="divider"></div>
+      <div class="products-grid" id="products-grid">
+        <div class="loading-msg">🔮 Consultando o grimório de produtos…</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer / Contato -->
+  <footer id="contato">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h3>⚗ Poções &amp; Soluções</h3>
+        <p>A botica mágica mais confiável do Beco da Última Saída desde 1867.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Contato</h3>
+        <address>
+          Beco da Última Saída, nº 13<br />
+          (ao lado da padaria fantasma)<br />
+          <br />
+          📜 merigold@pocoes.mag<br />
+          🦉 Envie sua coruja para Annabelle
+        </address>
+      </div>
+      <div class="footer-col">
+        <h3>Horário</h3>
+        <p>
+          Segunda a Sexta: lua nova a lua cheia<br />
+          Sábados: até a meia-noite<br />
+          Domingos: apenas em emergências mágicas
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 1867–2024 Poções &amp; Soluções · Todos os feitiços reservados
+    </div>
+  </footer>
+
+  <script>
+    const API_URL = "http://localhost:3001";
+
+    async function carregarPocoes() {
+      const grid = document.getElementById("products-grid");
+      try {
+        const response = await fetch(`${API_URL}/pocoes`);
+        if (!response.ok) throw new Error("Falha na comunicação com o servidor.");
+        const pocoes = await response.json();
+
+        if (pocoes.length === 0) {
+          grid.innerHTML = `<div class="loading-msg">Nenhuma poção disponível no momento.</div>`;
+          return;
+        }
+
+        grid.innerHTML = pocoes.map(p => `
+          <article class="product-card">
+            ${p.imagem
+              ? `<div class="product-img-wrapper"><img class="product-img" src="${escapeHtml(p.imagem)}" alt="${escapeHtml(p.nome)}" onerror="this.parentElement.innerHTML='<div class=\\'product-img-placeholder\\'>🧪</div>'" /></div>`
+              : `<div class="product-img-placeholder">🧪</div>`
+            }
+            <div class="product-body">
+              <h3 class="product-name">${escapeHtml(p.nome)}</h3>
+              <p class="product-desc">${escapeHtml(p.descricao)}</p>
+              <p class="product-price">${Number(p.preco).toLocaleString('pt-BR')} moedas</p>
+              <button class="btn-comprar" onclick="comprar(${p.id}, '${escapeHtml(p.nome)}')">Comprar</button>
+            </div>
+          </article>
+        `).join('');
+
+      } catch (err) {
+        grid.innerHTML = `<div class="error-msg">⚠ Não foi possível carregar as poções. Verifique se o servidor está rodando.<br><small>${err.message}</small></div>`;
+      }
+    }
+
+    function comprar(id, nome) {
+      alert(`🧪 "${nome}" adicionado ao seu caldeirão!\n(Funcionalidade de compra em breve)`);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // ── Login ──
+    function abrirLogin(e) {
+      e.preventDefault();
+      document.getElementById('login-overlay').style.display = 'flex';
+      document.getElementById('login-user').focus();
+      document.getElementById('login-erro').style.display = 'none';
+      document.getElementById('login-user').value = '';
+      document.getElementById('login-pass').value = '';
+    }
+
+    function fecharLogin() {
+      document.getElementById('login-overlay').style.display = 'none';
+    }
+
+    function entrar() {
+      const user = document.getElementById('login-user').value.trim();
+      const pass = document.getElementById('login-pass').value;
+      if (user === 'admin' && pass === 'admin') {
+        window.location.href = '../admin/index.html';
+      } else {
+        const erro = document.getElementById('login-erro');
+        erro.style.display = 'block';
+        document.getElementById('login-pass').value = '';
+        document.getElementById('login-pass').focus();
+      }
+    }
+
+    // Fecha modal ao clicar fora
+    document.getElementById('login-overlay').addEventListener('click', function(e) {
+      if (e.target === this) fecharLogin();
+    });
+
+    // Carrega poções via AJAX ao iniciar
+    carregarPocoes();
+  </script>
+</body>
+</html>
